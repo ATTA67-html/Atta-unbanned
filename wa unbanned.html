@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WA Unban Pro | Gojo Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #000; overflow: hidden; }
+        
+        /* Intro Gojo */
+        #gojo-intro {
+            position: fixed; inset: 0; z-index: 100;
+            background: #000; display: flex; align-items: center; justify-content: center;
+        }
+        .domain-expansion {
+            animation: expand 2.5s ease-in-out forwards;
+            filter: drop-shadow(0 0 30px #a855f7);
+        }
+        @keyframes expand {
+            0% { transform: scale(0.5); opacity: 0; filter: blur(10px); }
+            50% { transform: scale(1.1); opacity: 1; filter: blur(0px); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(168, 85, 247, 0.15);
+        }
+        select option { background: #0f172a; color: white; }
+    </style>
+</head>
+<body x-data="{ showMain: false, phone: '', reasonType: 'salah sistem', detail: '' }" 
+      x-init="setTimeout(() => { showMain = true; document.body.style.overflow = 'auto'; }, 4000)">
+
+    <div id="gojo-intro" x-show="!showMain" x-transition:leave="transition ease-in duration-1000" class="flex flex-col items-center">
+        <div class="domain-expansion text-center">
+            <h1 class="text-white text-5xl font-black tracking-widest mb-2 shadow-purple-500">領域展開</h1>
+            <p class="text-purple-400 text-xl font-bold italic tracking-widest">Ryōiki Tenkai</p>
+            <div class="mt-8 w-32 h-1 bg-gradient-to-r from-transparent via-purple-500 to-transparent animate-pulse"></div>
+        </div>
+    </div>
+
+    <main x-show="showMain" x-transition:enter="transition ease-out duration-1000" class="min-h-screen bg-[#020617] flex items-center justify-center p-4 relative">
+        <div class="absolute top-0 right-0 w-80 h-80 bg-purple-600/10 rounded-full blur-[120px]"></div>
+        <div class="absolute bottom-0 left-0 w-80 h-80 bg-blue-600/10 rounded-full blur-[120px]"></div>
+
+        <div class="glass w-full max-w-lg p-8 md:p-10 rounded-[2.5rem] shadow-2xl z-10">
+            <header class="mb-8">
+                <h2 class="text-3xl font-extrabold text-white tracking-tight">WA Unban <span class="text-purple-500">Assistant</span></h2>
+                <p class="text-slate-400 text-sm mt-1">Selesaikan masalah penangguhan akun Anda secara otomatis.</p>
+            </header>
+
+            <div class="space-y-6">
+                <div>
+                    <label class="text-[10px] font-black text-purple-400 uppercase tracking-[0.2em] ml-1">Nomor WhatsApp Target</label>
+                    <input x-model="phone" type="text" placeholder="+62 812-3456-7890" 
+                           class="w-full bg-white/5 border border-white/10 p-4 rounded-2xl outline-none focus:border-purple-500 text-white font-mono mt-2 transition-all">
+                </div>
+
+                <div>
+                    <label class="text-[10px] font-black text-purple-400 uppercase tracking-[0.2em] ml-1">Alasan Penangguhan (Banned)</label>
+                    <select x-model="reasonType" class="w-full bg-white/5 border border-white/10 p-4 rounded-2xl outline-none focus:border-purple-500 text-white mt-2 appearance-none cursor-pointer">
+                        <option value="salah sistem">Kesalahan Sistem / Tidak Tahu</option>
+                        <option value="spam">Terdeteksi Spam (Kirim pesan massal)</option>
+                        <option value="keamanan">Masalah Keamanan / Akun Di-hack</option>
+                        <option value="pihak ketiga">Penggunaan WA Mod (GB/YoWA)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="text-[10px] font-black text-purple-400 uppercase tracking-[0.2em] ml-1">Detail Tambahan (Opsional)</label>
+                    <textarea x-model="detail" rows="3" placeholder="Contoh: Saya sedang bekerja dan tiba-tiba akun keluar..." 
+                              class="w-full bg-white/5 border border-white/10 p-4 rounded-2xl outline-none focus:border-purple-500 text-white text-sm mt-2 transition-all"></textarea>
+                </div>
+
+                <button @click="
+                    const subject = encodeURIComponent('Request to Unban WhatsApp Account: ' + phone);
+                    const body = encodeURIComponent(`Dear WhatsApp Support,\n\nI am writing to appeal the ban on my WhatsApp account (${phone}).\n\nReason: My account was banned due to ${reasonType}.\nDetail: ${detail || 'I believe this is a mistake and I will follow the Terms of Service in the future.'}\n\nPlease help me to recover my account.\n\nThank you.`);
+                    window.location.href = `mailto:support@support.whatsapp.com?subject=${subject}&body=${body}`;
+                " class="w-full bg-purple-600 hover:bg-purple-500 p-5 rounded-2xl font-black text-white transition-all transform hover:scale-[1.02] shadow-xl shadow-purple-900/20 active:scale-95 uppercase tracking-widest text-sm">
+                    KIRIM BANDING KE WHATSAPP
+                </button>
+            </div>
+
+            <p class="text-center text-[9px] text-slate-600 mt-8 tracking-widest">INFINITY VOID SYSTEM V.6</p>
+        </div>
+    </main>
+
+</body>
+</html>
